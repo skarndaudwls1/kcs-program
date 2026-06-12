@@ -1,0 +1,25 @@
+cmake_minimum_required(VERSION 3.22)
+project(net24 C)
+
+set(CMAKE_C_STANDARD 17)
+
+find_package(Threads REQUIRED)
+
+add_executable(net24 main.c)
+add_executable(Prognosis_Socket_Server Prognosis_Socket_Server.c)
+add_executable(card_tps_bench card_tps_bench.c)
+add_executable(endianclient endianclient.c)
+add_executable(endianserver endianserver.c)
+add_executable(linuxrecv linuxrecv.c)
+add_executable(net24client net24client.c)
+add_executable(net24malloc net24malloc.c)
+add_executable(net24recv net24recv.c)
+add_executable(net24send net24send.c)
+add_executable(net24tps net24tps.c)
+add_executable(sockclient sockclient.c)
+add_executable(sockserver sockserver.c)
+add_executable(strncmp_test strncmp.c)
+
+target_link_libraries(card_tps_bench PRIVATE Threads::Threads)
+target_link_libraries(net24malloc PRIVATE Threads::Threads)
+target_link_libraries(sockclient PRIVATE Threads::Threads)
